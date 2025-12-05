@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chhaiheang Hak - Modern Portfolio</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/x-icon" href="https://placehold.co/16x16/007bff/ffffff?text=Fav">
+    <style>
+        /* Custom styles to override or enhance Tailwind */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap');
+
+        body {
+            font-family: "Poppins", sans-serif;
+        }
+
+        /* Hide sections by default, shown by JS */
+        section.hidden {
+            display: none;
+        }
+
+        /* Animation for scroll */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .animate-on-scroll.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Specific for modal to prevent transition issues with display none/block */
+        .modal {
+            transition: none;
+        }
+
+        /* Ensure modal image and caption are vertically centered within the modal */
+        #artwork-modal .modal-content {
+            margin: auto; /* Centers horizontally and vertically with flex on parent */
+            max-width: 90vw; /* Responsive width */
+            max-height: 90vh; /* Responsive height */
+            object-fit: contain; /* Ensures image fits without cropping */
+        }
+
+        #artwork-modal #modal-caption {
+            width: 90%; /* Adjust width for caption */
+            padding: 10px 0;
+            text-align: center;
+            color: #ccc;
+            height: auto; /* Allow height to adjust based on content */
+            margin: 0 auto; /* Center caption horizontally */
+        }
+    </style>
+</head>
+
+<body class="bg-[#f0f4f8] text-[#2d3e50] leading-relaxed text-base">
+    <!-- Header -->
+    <header class="fixed top-0 left-0 w-full px-4 md:px-9 py-4 bg-[#f0f4f8] shadow-md flex justify-between items-center z-50">
+        <a href="#" class="text-2xl font-bold text-[#2d3e50] logo">Heang.</a>
+        <i class='bx bx-menu text-4xl text-[#2d3e50] cursor-pointer md:hidden' id="menu-icon"></i>
+        <nav class="hidden md:flex items-center space-x-6 md:space-x-10">
+            <a href="#" class="nav-link text-lg font-bold text-[#2d3e50] flex items-center gap-1 hover:text-[#007bff] transition-colors duration-300 active" data-section="home"><i class='bx bx-home'></i>Home</a>
+            <a href="#" class="nav-link text-lg font-bold text-[#2d3e50] flex items-center gap-1 hover:text-[#007bff] transition-colors duration-300" data-section="services"><i class='bx bx-briefcase-alt-2'></i>Services</a>
+            <a href="#" class="nav-link text-lg font-bold text-[#2d3e50] flex items-center gap-1 hover:text-[#007bff] transition-colors duration-300" data-section="resume"><i class='bx bx-file-blank'></i>Resume</a>
+            <a href="#" class="nav-link text-lg font-bold text-[#2d3e50] flex items-center gap-1 hover:text-[#007bff] transition-colors duration-300" data-section="portfolio"><i class='bx bx-images'></i>Portfolio</a>
+            <a href="#" class="nav-link text-lg font-bold text-[#2d3e50] flex items-center gap-1 hover:text-[#007bff] transition-colors duration-300" data-section="contact"><i class='bx bx-send'></i>Contact</a>
+        </nav>
+        <!-- Mobile Navigation Overlay -->
+        <div id="mobile-nav-overlay" class="md:hidden fixed top-0 left-0 w-full h-full bg-black bg-opacity-50 z-40 hidden"></div>
+        <nav id="mobile-nav" class="md:hidden absolute top-full left-0 w-full bg-[#f0f4f8] border-t border-gray-300 shadow-lg hidden text-center">
+            <a href="#" class="nav-link block my-4 text-xl font-bold text-[#2d3e50] hover:text-[#007bff] transition-colors duration-300" data-section="home"><i class='bx bx-home'></i>Home</a>
+            <a href="#" class="nav-link block my-4 text-xl font-bold text-[#2d3e50] hover:text-[#007bff] transition-colors duration-300" data-section="services"><i class='bx bx-briefcase-alt-2'></i>Services</a>
+            <a href="#" class="nav-link block my-4 text-xl font-bold text-[#2d3e50] hover:text-[#007bff] transition-colors duration-300" data-section="resume"><i class='bx bx-file-blank'></i>Resume</a>
+            <a href="#" class="nav-link block my-4 text-xl font-bold text-[#2d3e50] hover:text-[#007bff] transition-colors duration-300" data-section="portfolio"><i class='bx bx-images'></i>Portfolio</a>
+            <a href="#" class="nav-link block my-4 text-xl font-bold text-[#2d3e50] hover:text-[#007bff] transition-colors duration-300" data-section="contact"><i class='bx bx-send'></i>Contact</a>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section class="home min-h-screen pt-40 pb-8 px-4 md:px-9 flex flex-col-reverse md:flex-row items-center justify-center gap-12 active" id="home">
+        <div class="home-detail flex-1 text-center md:text-left">
+            <h1 class="text-5xl md:text-6xl font-bold text-[#2d3e50] mb-4">Hak Chhaiheang</h1>
+            <h2 class="text-3xl md:text-4xl font-medium text-[#777] mb-6">
+                <span class="block">Web Developer</span>
+                <span class="block">UX/UI Designer</span>
+                <span class="block">Graphic Designer</span>
+            </h2>
+            <p class="text-lg mb-8">I'm studying Computer Science at Asia Euro University. I'm a 3rd-year student.</p>
+            <div class="btn-sci flex flex-col md:flex-row items-center justify-center md:justify-start gap-4">
+                <a href="/img/CICURRICULUM VITEA-01.pdf" class="btn inline-block px-6 py-3 bg-[#007bff] text-white rounded-lg text-lg font-medium shadow-md hover:bg-[#0056b3] hover:shadow-lg transition-all duration-300">Download CV</a>
+                <div class="sci flex items-center gap-4">
+                    <a href="https://github.com/Heang0" class="inline-flex justify-center items-center w-12 h-12 bg-white rounded-full text-2xl text-[#007bff] shadow-md hover:bg-[#007bff] hover:text-white hover:shadow-lg transition-all duration-300"><i class='bx bxl-github'></i></a>
+                    <a href="https://www.instagram.com/2ez4_heang/" class="inline-flex justify-center items-center w-12 h-12 bg-white rounded-full text-2xl text-[#007bff] shadow-md hover:bg-[#007bff] hover:text-white hover:shadow-lg transition-all duration-300"><i class='bx bxl-instagram'></i></a>
+                    <a href="https://t.me/Emma_Heang" class="inline-flex justify-center items-center w-12 h-12 bg-white rounded-full text-2xl text-[#007bff] shadow-md hover:bg-[#007bff] hover:text-white hover:shadow-lg transition-all duration-300"><i class='bx bxl-telegram'></i></a>
+                    <a href="https://web.facebook.com/Lee.Minheang623" class="inline-flex justify-center items-center w-12 h-12 bg-white rounded-full text-2xl text-[#007bff] shadow-md hover:bg-[#007bff] hover:text-white hover:shadow-lg transition-all duration-300"><i class='bx bxl-facebook-circle'></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="home-img flex-1 flex justify-center items-center mt-10 md:mt-0">
+            <div class="img-box w-80 h-80 md:w-[500px] md:h-[500px] rounded-full overflow-hidden shadow-lg">
+                <div class="img-item">
+                    <img src="img/pf-pic.png" onerror="this.onerror=null;this.src='https://placehold.co/500x500/007bff/ffffff?text=Profile';" alt="Profile Picture" class="w-full h-full object-cover transform transition-transform duration-500 hover:scale-110">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services min-h-screen pt-20 pb-8 px-4 md:px-9 bg-white hidden" id="services">
+        <h2 class="heading text-4xl font-bold text-center mb-12 relative pb-4 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-32 after:h-1 after:bg-[#007bff] after:rounded-md">My <span class="text-[#007bff]">Services</span></h2>
+        <div class="services-container grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="services-box p-8 bg-[#f0f4f8] rounded-xl shadow-md hover:translate-y-[-0.5rem] hover:shadow-lg transition-all duration-300">
+                <div class="icon flex justify-between items-center mb-6">
+                    <i class='bx bx-code-alt text-5xl text-[#007bff]'></i>
+                    <a href="#" class="inline-flex bg-[#007bff] text-white rounded-lg p-3 shadow-md hover:bg-[#0056b3] hover:shadow-lg transition-all duration-300">
+                        <i class='bx bx-arrow-up-right text-3xl text-white transform rotate-45'></i>
+                    </a>
+                </div>
+                <h3 class="text-3xl font-semibold text-[#2d3e50] mb-4">Web Development</h3>
+                <p class="text-lg text-[#777] leading-relaxed">I build websites for everyone.</p>
+            </div>
+
+            <div class="services-box p-8 bg-[#f0f4f8] rounded-xl shadow-md hover:translate-y-[-0.5rem] hover:shadow-lg transition-all duration-300">
+                <div class="icon flex justify-between items-center mb-6">
+                    <i class='bx bxs-paint text-5xl text-[#007bff]'></i>
+                    <a href="#" class="inline-flex bg-[#007bff] text-white rounded-lg p-3 shadow-md hover:bg-[#0056b3] hover:shadow-lg transition-all duration-300">
+                        <i class='bx bx-arrow-up-right text-3xl text-white transform rotate-45'></i>
+                    </a>
+                </div>
+                <h3 class="text-3xl font-semibold text-[#2d3e50] mb-4">UX/UI Design</h3>
+                <p class="text-lg text-[#777] leading-relaxed">I'm a UX/UI Designer.</p>
+            </div>
+
+            <div class="services-box p-8 bg-[#f0f4f8] rounded-xl shadow-md hover:translate-y-[-0.5rem] hover:shadow-lg transition-all duration-300">
+                <div class="icon flex justify-between items-center mb-6">
+                    <i class='bx bx-palette text-5xl text-[#007bff]'></i>
+                    <a href="#" class="inline-flex bg-[#007bff] text-white rounded-lg p-3 shadow-md hover:bg-[#0056b3] hover:shadow-lg transition-all duration-300">
+                        <i class='bx bx-arrow-up-right text-3xl text-white transform rotate-45'></i>
+                    </a>
+                </div>
+                <h3 class="text-3xl font-semibold text-[#2d3e50] mb-4">Graphic Design</h3>
+                <p class="text-lg text-[#777] leading-relaxed">I believe that design should ignite the imagination and bring people together. With a playful and lighthearted approach, I create designs that celebrate the joy of creativity and inspire wonder. Let's create something that spreads smiles and touches hearts!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resume Section -->
+    <section class="resume min-h-screen pt-20 pb-8 px-4 md:px-9 bg-[#f0f4f8] hidden" id="resume">
+        <div class="resume-container grid grid-cols-1 lg:grid-cols-3 gap-12">
+            <div class="resume-box">
+                <h2 class="text-4xl font-bold mb-4 relative pb-4 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-20 after:h-1 after:bg-[#007bff] after:rounded-md">Why Hire Me?</h2>
+                <p class="desc text-lg text-[#777] leading-relaxed mb-8"><i class='bx bx-confused mr-2'></i>I'm hardworking, honest, flexible, and responsible</p>
+                <div class="resume-buttons flex flex-wrap gap-4 mb-8 justify-center lg:justify-start">
+                    <button class="resume-btn px-6 py-3 border-2 border-[#007bff] text-[#007bff] rounded-lg text-lg font-medium cursor-pointer shadow-sm hover:bg-[#007bff] hover:text-white hover:shadow-md transition-all duration-300 active" data-target="experience">Experience</button>
+                    <button class="resume-btn px-6 py-3 border-2 border-[#007bff] text-[#007bff] rounded-lg text-lg font-medium cursor-pointer shadow-sm hover:bg-[#007bff] hover:text-white hover:shadow-md transition-all duration-300" data-target="education">Education</button>
+                    <button class="resume-btn px-6 py-3 border-2 border-[#007bff] text-[#007bff] rounded-lg text-lg font-medium cursor-pointer shadow-sm hover:bg-[#007bff] hover:text-white hover:shadow-md transition-all duration-300" data-target="skills">Skills</button>
+                    <button class="resume-btn px-6 py-3 border-2 border-[#007bff] text-[#007bff] rounded-lg text-lg font-medium cursor-pointer shadow-sm hover:bg-[#007bff] hover:text-white hover:shadow-md transition-all duration-300" data-target="about">About Me</button>
+                </div>
+            </div>
+            <div class="resume-box lg:col-span-2">
+                <div class="resume-detail experience active">
+                    <h2 class="heading text-4xl font-bold text-left mb-6 relative pb-4 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-16 after:h-1 after:bg-[#007bff] after:rounded-md">My <span class="text-[#007bff]">Experience</span></h2>
+                    <p class="desc text-lg text-[#777] leading-relaxed mb-6">I have some experience in Graphic Design</p>
+                    <div class="resume-list grid grid-cols-1 md:grid-cols-2 gap-6 max-h-[40rem] overflow-y-auto pr-4">
+                        <div class="resume-item bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow duration-300">
+                            <p class="year text-[#007bff] text-base mb-2">2023 - Present </p>
+                            <h3 class="text-2xl font-semibold text-[#2d3e50] mb-3">Junior Graphic Designer</h3>
+                            <p class="company text-lg text-[#777] relative pl-8 before:content-[''] before:absolute before:top-3 before:left-3 before:w-2 before:h-2 before:bg-[#007bff] before:rounded-full">Freelancer</p>
+                            <p class="text-base text-[#777] mt-2">Develop concepts and created key visuals for daily campaigns</p>
+                        </div>
+                        <div class="resume-item bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow duration-300">
+                            <p class="year text-[#007bff] text-base mb-2">2023 - Present </p>
+                            <h3 class="text-2xl font-semibold text-[#2d3e50] mb-3">Graphic Designer</h3>
+                            <p class="company text-lg text-[#777] relative pl-8 before:content-[''] before:absolute before:top-3 before:left-3 before:w-2 before:h-2 before:bg-[#007bff] before:rounded-full">Mawarid Tech Academy</p>
+                            <p class="text-base text-[#777] mt-2">Create a lot of posters, banners, and other things</p>
+                        </div>
+                        <div class="resume-item bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow duration-300">
+                            <p class="year text-[#007bff] text-base mb-2">2023 - Present </p>
+                            <h3 class="text-2xl font-semibold text-[#2d3e50] mb-3">Graphic Designer</h3>
+                            <p class="company text-lg text-[#777] relative pl-8 before:content-[''] before:absolute before:top-3 before:left-3 before:w-2 before:h-2 before:bg-[#007bff] before:rounded-full">Freelancer</p>
+                            <p class="text-base text-[#777] mt-2">at: 2U Delivery</p>
+                        </div>
+                        <div class="resume-item bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow duration-300">
+                            <p class="year text-[#007bff] text-base mb-2">2025 - Present </p>
+                            <h3 class="text-2xl font-semibold text-[#2d3e50] mb-3">Graphic Designer</h3>
+                            <p class="company text-lg text-[#777] relative pl-8 before:content-[''] before:absolute before:top-3 before:left-3 before:w-2 before:h-2 before:bg-[#007bff] before:rounded-full">Full Time</p>
+                            <p class="text-base text-[#777] mt-2">at: Yueng Shi Group Co,LTD</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="resume-detail education hidden">
+                    <h2 class="heading text-4xl font-bold text-left mb-6 relative pb-4 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-16 after:h-1 after:bg-[#007bff] after:rounded-md">My <span class="text-[#007bff]">Education</span></h2>
+                    <p class="desc text-lg text-[#777] leading-relaxed mb-6">Here are my Education Background</p>
+                    <div class="resume-list grid grid-cols-1 md:grid-cols-2 gap-6 max-h-[40rem] overflow-y-auto pr-4">
+                        <div class="resume-item bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow duration-300">
+                            <p class="year text-[#007bff] text-base mb-2">2024-Present</p>
+                            <h3 class="text-2xl font-semibold text-[#2d3e50] mb-3">Studying Computer Science</h3>
+                            <p class="company text-lg text-[#777] relative pl-8 before:content-[''] before:absolute before:top-3 before:left-3 before:w-2 before:h-2 before:bg-[#007bff] before:rounded-full">at Asia Euro University</p>
+                            <p class="text-base text-[#777] mt-2">I'm year 3 student</p>
+                        </div>
+                        <div class="resume-item bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow duration-300">
+                            <p class="year text-[#007bff] text-base mb-2">2023-2024</p>
+                            <h3 class="text-2xl font-semibold text-[#2d3e50] mb-3">Studied Frond-End Development </h3>
+                            <p class="company text-lg text-[#777] relative pl-8 before:content-[''] before:absolute before:top-3 before:left-3 before:w-2 before:h-2 before:bg-[#007bff] before:rounded-full">at ETEC Center</p>
+                            <p class="text-base text-[#777] mt-2">I studied Short Course in Frond-End Deverlopment</p>
+                        </div>
+                        <div class="resume-item bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow duration-300">
+                            <p class="year text-[#007bff] text-base mb-2">2023-2024</p>
+                            <h3 class="text-2xl font-semibold text-[#2d3e50] mb-3">Studied Chinese </h3>
+                            <p class="company text-lg text-[#777] relative pl-8 before:content-[''] before:absolute before:top-3 before:left-3 before:w-2 before:h-2 before:bg-[#007bff] before:rounded-full">at Asia Euro Organization</p>
+                            <p class="text-base text-[#777] mt-2">I studied Chinese and got HSK3 </p>
+                        </div>
+                        <div class="resume-item bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow duration-300">
+                            <p class="year text-[#007bff] text-base mb-2">2023-2024</p>
+                            <h3 class="text-2xl font-semibold text-[#2d3e50] mb-3">Studied Graphic Design</h3>
+                            <p class="company text-lg text-[#777] relative pl-8 before:content-[''] before:absolute before:top-3 before:left-3 before:w-2 before:h-2 before:bg-[#007bff] before:rounded-full">Online Course</p>
+                            <p class="text-base text-[#777] mt-2">I studied Online Course at Training Media</p>
+                        </div>
+                        <div class="resume-item bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow duration-300">
+                            <p class="year text-[#007bff] text-base mb-2">2023-2024</p>
+                            <h3 class="text-2xl font-semibold text-[#2d3e50] mb-3">Studying UX/UI Design</h3>
+                            <p class="company text-lg text-[#777] relative pl-8 before:content-[''] before:absolute before:top-3 before:left-3 before:w-2 before:h-2 before:bg-[#007bff] before:rounded-full">Online Course</p>
+                            <p class="text-base text-[#777] mt-2">I'm studying UX/UI Design on Platform</p>
+                        </div>
+                        <div class="resume-item bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow duration-300">
+                            <p class="year text-[#007bff] text-base mb-2">2021-2022</p>
+                            <h3 class="text-2xl font-semibold text-[#2d3e50] mb-3">Graduated From </h3>
+                            <p class="company text-lg text-[#777] relative pl-8 before:content-[''] before:absolute before:top-3 before:left-3 before:w-2 before:h-2 before:bg-[#007bff] before:rounded-full">High School</p>
+                            <p class="text-base text-[#777] mt-2">I graduated from high school and got B</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resume-detail skills hidden">
+                    <h2 class="heading text-4xl font-bold text-left mb-6 relative pb-4 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-16 after:h-1 after:bg-[#007bff] after:rounded-md">My <span class="text-[#007bff]">Skills</span></h2>
+                    <p class="desc text-lg text-[#777] leading-relaxed mb-6">Here are my skills</p>
+                    <div class="resume-list skills-list grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 max-h-[40rem] overflow-y-auto pr-4">
+                        <div class="resume-item bg-white rounded-lg p-4 shadow-md hover:shadow-lg transition-shadow duration-300 flex flex-col items-center justify-center text-center">
+                            <span class="text-lg text-[#2d3e50] mb-2">HTML</span>
+                            <i class='bx bxl-html5 text-6xl text-[#007bff] hover:text-[#0056b3] transition-colors duration-300'></i>
+                        </div>
+                        <div class="resume-item bg-white rounded-lg p-4 shadow-md hover:shadow-lg transition-shadow duration-300 flex flex-col items-center justify-center text-center">
+                            <span class="text-lg text-[#2d3e50] mb-2">CSS</span>
+                            <i class='bx bxl-css3 text-6xl text-[#007bff] hover:text-[#0056b3] transition-colors duration-300'></i>
+                        </div>
+                        <div class="resume-item bg-white rounded-lg p-4 shadow-md hover:shadow-lg transition-shadow duration-300 flex flex-col items-center justify-center text-center">
+                            <span class="text-lg text-[#2d3e50] mb-2">JS</span>
+                            <i class='bx bxl-javascript text-6xl text-[#007bff] hover:text-[#0056b3] transition-colors duration-300'></i>
+                        </div>
+                        <div class="resume-item bg-white rounded-lg p-4 shadow-md hover:shadow-lg transition-shadow duration-300 flex flex-col items-center justify-center text-center">
+                            <span class="text-lg text-[#2d3e50] mb-2">UX/UI</span>
+                            <i class='bx bxl-figma text-6xl text-[#007bff] hover:text-[#0056b3] transition-colors duration-300'></i>
+                        </div>
+                        <div class="resume-item bg-white rounded-lg p-4 shadow-md hover:shadow-lg transition-shadow duration-300 flex flex-col items-center justify-center text-center">
+                            <span class="text-lg text-[#2d3e50] mb-2">Graphic Design</span>
+                            <i class='bx bxs-paint text-6xl text-[#007bff] hover:text-[#0056b3] transition-colors duration-300'></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="resume-detail about hidden">
+                    <h2 class="heading text-4xl font-bold text-left mb-6 relative pb-4 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-16 after:h-1 after:bg-[#007bff] after:rounded-md">About <span class="text-[#007bff]">Me</span></h2>
+                    <p class="desc text-lg text-[#777] leading-relaxed mb-6">Here is some of my personal background</p>
+                    <div class="resume-list about-list grid grid-cols-1 md:grid-cols-2 gap-4 max-h-[40rem] overflow-y-auto pr-4">
+                        <div class="resume-item bg-white rounded-lg p-4 shadow-md hover:shadow-lg transition-shadow duration-300">
+                            <p class="text-lg text-[#2d3e50]">Name <span class="text-[#007bff] ml-4">Hak Chhaiheang</span></p>
+                        </div>
+                        <div class="resume-item bg-white rounded-lg p-4 shadow-md hover:shadow-lg transition-shadow duration-300">
+                            <p class="text-lg text-[#2d3e50]">Gender <span class="text-[#007bff] ml-4">Male</span></p>
+                        </div>
+                        <div class="resume-item bg-white rounded-lg p-4 shadow-md hover:shadow-lg transition-shadow duration-300">
+                            <p class="text-lg text-[#2d3e50]">Age <span class="text-[#007bff] ml-4">19 Years Old</span></p>
+                        </div>
+                        <div class="resume-item bg-white rounded-lg p-4 shadow-md hover:shadow-lg transition-shadow duration-300">
+                            <p class="text-lg text-[#2d3e50]">Status <span class="text-[#007bff] ml-4">Single</span></p>
+                        </div>
+                        <div class="resume-item bg-white rounded-lg p-4 shadow-md hover:shadow-lg transition-shadow duration-300">
+                            <p class="text-lg text-[#2d3e50]">Nationality <span class="text-[#007bff] ml-4">Khmer</span></p>
+                        </div>
+                        <div class="resume-item bg-white rounded-lg p-4 shadow-md hover:shadow-lg transition-shadow duration-300">
+                            <p class="text-lg text-[#2d3e50]">City <span class="text-[#007bff] ml-4">Phnom Penh</span></p>
+                        </div>
+                        <div class="resume-item bg-white rounded-lg p-4 shadow-md hover:shadow-lg transition-shadow duration-300">
+                            <p class="text-lg text-[#2d3e50]">Full Time <span class="text-[#007bff] ml-4">Not Available</span></p>
+                        </div>
+                        <div class="resume-item bg-white rounded-lg p-4 shadow-md hover:shadow-lg transition-shadow duration-300">
+                            <p class="text-lg text-[#2d3e50]">Freelance <span class="text-[#007bff] ml-4">Available</span></p>
+                        </div>
+                        <div class="resume-item bg-white rounded-lg p-4 shadow-md hover:shadow-lg transition-shadow duration-300">
+                            <p class="text-lg text-[#2d3e50]">Phone <span class="text-[#007bff] ml-4">(+885)96 39 25 127</span></p>
+                        </div>
+                        <div class="resume-item bg-white rounded-lg p-4 shadow-md hover:shadow-lg transition-shadow duration-300">
+                            <p class="text-lg text-[#2d3e50]">Email <span class="text-[#007bff] ml-4">hakchhaiheang0@gmail.com</span></p>
+                        </div>
+                        <div class="resume-item bg-white rounded-lg p-4 shadow-md hover:shadow-lg transition-shadow duration-300">
+                            <p class="text-lg text-[#2d3e50]">Languages <span class="text-[#007bff] ml-4">Khmer, English, Chinese</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio min-h-screen pt-20 pb-8 px-4 md:px-9 bg-white hidden" id="portfolio">
+        <h2 class="heading text-4xl font-bold text-center mb-12 relative pb-4 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-32 after:h-1 after:bg-[#007bff] after:rounded-md animate-on-scroll">Latest Project</h2>
+        <div class="portfolio-grid flex flex-wrap justify-center gap-8 p-4">
+            <!-- Portfolio items with original image paths and onerror fallback -->
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-1.jpg" data-detail="detail-1">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">1</span>
+                <img src="img/p-1.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+1';" alt="Artwork 1" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">ល្ខោនស្បែកស្រមោល Poster</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-2.jpg" data-detail="detail-2">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">2</span>
+                <img src="img/p-2.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+2';" alt="Artwork 2" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">Ankor Wat</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-3.jpg" data-detail="detail-3">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">3</span>
+                <img src="img/p-3.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+3';" alt="Artwork 3" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">Angkor Milk Poster</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-4.jpg" data-detail="detail-4">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">4</span>
+                <img src="img/p-4.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+4';" alt="Artwork 4" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">BMW Car Poster</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-5.jpg" data-detail="detail-5">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">5</span>
+                <img src="img/p-5.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+5';" alt="Artwork 5" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">Angkor Milk Poster </h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-6.jpg" data-detail="detail-6">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">6</span>
+                <img src="img/p-6.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+6';" alt="Artwork 6" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">DQ Poster</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-7.jpg" data-detail="detail-7">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">7</span>
+                <img src="img/p-7.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+7';" alt="Artwork 7" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">E-Gets Poster Discount </h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-8.jpg" data-detail="detail-8">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">8</span>
+                <img src="img/p-8.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+8';" alt="Artwork 8" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">Gong Cha Poster</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-9.jpg" data-detail="detail-9">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">9</span>
+                <img src="img/p-9.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+9';" alt="Artwork 9" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">Ichitan Poster</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-10.jpg" data-detail="detail-10">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">10</span>
+                <img src="img/p-10.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+10';" alt="Artwork 10" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">ទិវាប្រារព្ឋពិធីគោរពព្រះវិញ្ញាណក្ខន្ធ</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-11.jpg" data-detail="detail-11">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">11</span>
+                <img src="img/p-11.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+11';" alt="Artwork 11" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">Koi Water Festival Poster</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-12.jpg" data-detail="detail-12">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">12</span>
+                <img src="img/p-12.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+12';" alt="Artwork 12" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">Krud Poster</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-13.jpg" data-detail="detail-13">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">13</span>
+                <img src="img/p-13.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+13';" alt="Artwork 13" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">Loda Poster</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-14.jpg" data-detail="detail-14">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">14</span>
+                <img src="img/p-14.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+14';" alt="Artwork 14" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">Nissan Car Show Poster</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-15.jpg" data-detail="detail-15">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">15</span>
+                <img src="img/p-15.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+15';" alt="Artwork 15" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">Water Festival Poster</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-16.jpg" data-detail="detail-16">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">16</span>
+                <img src="img/p-16.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+16';" alt="Artwork 16" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">ព្រះ​រាជពិធី​បុណ្យអុំទូក បណ្តែតប្រទីប អកអំបុក សំពះ​ព្រះ​ខែ</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-17.jpg" data-detail="detail-17">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">17</span>
+                <img src="img/p-17.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+17';" alt="Artwork 17" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">Brown Coffee</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-18.jpg" data-detail="detail-18">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">18</span>
+                <img src="img/p-18.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+18';" alt="Artwork 18" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">មាឃបូជា</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-19.jpg" data-detail="detail-19">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">19</span>
+                <img src="img/p-19.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+19';" alt="Artwork 19" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">Independence Day of Cambodia</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-20.jpg" data-detail="detail-20">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">20</span>
+                <img src="img/p-20.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+20';" alt="Artwork 20" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">Wownow Poster</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-21.jpg" data-detail="detail-21">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">21</span>
+                <img src="img/p-21.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+21';" alt="Artwork 21" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">Rody</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-22.jpg" data-detail="detail-22">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">22</span>
+                <img src="img/p-22.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+22';" alt="Artwork 22" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">AQUA Sunscreen</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-23.jpg" data-detail="detail-23">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">23</span>
+                <img src="img/p-23.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+23';" alt="Artwork 23" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">Tesla Car Poster 01</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-24.jpg" data-detail="detail-24">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">24</span>
+                <img src="img/p-24.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+24';" alt="Artwork 24" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">Tesla Car Poster 02</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-25.jpg" data-detail="detail-25">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">25</span>
+                <img src="img/p-25.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+25';" alt="Artwork 25" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">Toyota Car Poster</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-26.jpg" data-detail="detail-26">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">26</span>
+                <img src="img/p-26.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+26';" alt="Artwork 26" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">Water Festival Poster</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-27.jpg" data-detail="detail-27">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">27</span>
+                <img src="img/p-27.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+27';" alt="Artwork 27" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">Vattanac Beer Poster</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-28.jpg" data-detail="detail-28">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">28</span>
+                <img src="img/p-28.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+28';" alt="Artwork 28" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">Vasaline Poster</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-29.jpg" data-detail="detail-29">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">29</span>
+                <img src="img/p-29.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+29';" alt="Artwork 29" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">ចាបុីដងវែង Poster</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-30.jpg" data-detail="detail-30">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">30</span>
+                <img src="img/p-30.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+30';" alt="Artwork 30" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">ល្ខោនខោល Poster</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-31.jpg" data-detail="detail-31">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">31</span>
+                <img src="img/p-31.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+31';" alt="Artwork 31" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">Sunscreen Poster</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-32.jpg" data-detail="detail-32">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">32</span>
+                <img src="img/p-32.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+32';" alt="Artwork 32" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">Sunscreen Poster</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-33.jpg" data-detail="detail-33">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">33</span>
+                <img src="img/p-33.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+33';" alt="Artwork 33" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">ABA Poster</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-34.jpg" data-detail="detail-34">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">34</span>
+                <img src="img/p-34.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+34';" alt="Artwork 34" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">ABA Poster</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-35.jpg" data-detail="detail-35">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">35</span>
+                <img src="img/p-35.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+35';" alt="Artwork 35" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">Wownow Poster</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-36.jpg" data-detail="detail-36">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">36</span>
+                <img src="img/p-36.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+36';" alt="Artwork 36" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">Grabfood Poster</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-37.jpg" data-detail="detail-37">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">37</span>
+                <img src="img/p-37.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+37';" alt="Artwork 37" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">E-gets Poster</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-38.jpg" data-detail="detail-38">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">38</span>
+                <img src="img/p-38.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+38';" alt="Artwork 38" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">ល្ខោនខោល</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-39.jpg" data-detail="detail-39">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">39</span>
+                <img src="img/p-39.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+39';" alt="Artwork 39" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">Gong Poster Discount 50%</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-40.jpg" data-detail="detail-40">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">40</span>
+                <img src="img/p-40.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+40';" alt="Artwork 40" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">Dairy Queen Christmas Poster</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-41.jpg" data-detail="detail-41">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">41</span>
+                <img src="img/p-41.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+41';" alt="Artwork 41" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">Angkor Milk Hero Poster</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-42.jpg" data-detail="detail-42">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">42</span>
+                <img src="img/p-42.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+42';" alt="Artwork 42" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">ជ័យជម្នះ ៧ មករា</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-43.jpg" data-detail="detail-43">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">43</span>
+                <img src="img/p-43.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+43';" alt="Artwork 43" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">បន្ទប់ស្ទីមទំនើប</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-44.jpg" data-detail="detail-44">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">44</span>
+                <img src="img/p-44.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+44';" alt="Artwork 44" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">Happy Khmer New Year</h3>
+            </div>
+            <div class="artwork-item relative w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] rounded-lg shadow-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg animate-on-scroll" data-artwork="img/p-45.jpg" data-detail="detail-44">
+                <span class="number absolute top-2 left-2 bg-[#007bff] text-white rounded-full w-8 h-8 flex justify-center items-center text-sm font-bold z-10">45</span>
+                <img src="img/p-45.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/007bff/ffffff?text=Artwork+45';" alt="Artwork 45" class="block w-full h-auto object-cover rounded-t-lg">
+                <h3 class="text-xl text-[#2d3e50] p-4 text-center">អាំងវឺទ័រទប់ភ្លើង</h3>
+            </div>
+        </div>
+
+        <div id="artwork-modal" class="modal hidden fixed z-[1000] left-0 top-0 w-full h-full overflow-auto bg-black bg-opacity-90 flex justify-center items-center">
+            <span class="close absolute top-4 right-4 text-white text-5xl font-bold cursor-pointer">&times;</span>
+            <img class="modal-content block" id="modal-image">
+            <div id="modal-caption" class="block text-gray-300"></div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact min-h-screen pt-20 pb-8 px-4 md:px-9 bg-[#f0f4f8] hidden" id="contact">
+        <div class="contact-container grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <div class="contact-box bg-white p-8 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300">
+                <h2 class="text-4xl font-bold mb-4 relative pb-4 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-20 after:h-1 after:bg-[#007bff] after:rounded-md">Let's Work Together</h2>
+                <p class="desc text-lg text-[#777] leading-relaxed mb-8"><i class='bx bx-confused mr-2'></i>Please hire me because I need more experience</p>
+                <div class="contact-detail flex items-center mb-6">
+                    <i class='bx bxs-phone text-3xl text-[#007bff] mr-4'></i>
+                    <div class="detail">
+                        <p class="text-[#007bff] font-medium mb-0.5">Phone</p>
+                        <p class="text-lg">(+885)96 39 25 127</p>
+                    </div>
+                </div>
+
+                <div class="contact-detail flex items-center mb-6">
+                    <i class='bx bxs-envelope text-3xl text-[#007bff] mr-4'></i>
+                    <div class="detail">
+                        <p class="text-[#007bff] font-medium mb-0.5">Email</p>
+                        <p class="text-lg">hakchhaiheang0@gmail.com</p>
+                    </div>
+                </div>
+
+                <div class="contact-detail flex items-center mb-6">
+                    <i class='bx bxs-map text-3xl text-[#007bff] mr-4'></i>
+                    <div class="detail">
+                        <p class="text-[#007bff] font-medium mb-0.5">Address</p>
+                        <p class="text-lg">#30d, st.138, Tek Tla, Sen Sok, Phnom Penh</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-box bg-white p-8 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300">
+                <h2 class="heading text-4xl font-bold text-center mb-8 relative pb-4 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-16 after:h-1 after:bg-[#007bff] after:rounded-md">Contact <span class="text-[#007bff]">Me!</span></h2>
+                <form action="https://api.web3forms.com/submit" method="POST" class="contact-form text-center">
+                    <div class="field-box grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                        <input type="hidden" name="access_key" value="9fe244f0-e7f1-4e00-8673-7508a008351f">
+                        <input type="text" id="name" placeholder="Full Name" name="name" class="p-4 bg-[#f0f4f8] rounded-lg text-lg text-[#2d3e50] w-full shadow-sm focus:shadow-md transition-shadow duration-300">
+                        <input type="email" id="email" placeholder="Email Address" name="email" class="p-4 bg-[#f0f4f8] rounded-lg text-lg text-[#2d3e50] w-full shadow-sm focus:shadow-md transition-shadow duration-300">
+                        <input type="text" id="phone" placeholder="Phone Number" name="phone" class="p-4 bg-[#f0f4f8] rounded-lg text-lg text-[#2d3e50] w-full shadow-sm focus:shadow-md transition-shadow duration-300">
+                        <input type="text" id="subject" placeholder="Email Subject" name="subject" class="p-4 bg-[#f0f4f8] rounded-lg text-lg text-[#2d3e50] w-full shadow-sm focus:shadow-md transition-shadow duration-300">
+                        <textarea name="message" id="message" placeholder="Your Message" class="col-span-full h-48 p-4 bg-[#f0f4f8] rounded-lg text-lg text-[#2d3e50] w-full shadow-sm focus:shadow-md transition-shadow duration-300 resize-y"></textarea>
+                    </div>
+                    <button type="submit" class="btn mt-4 w-full px-6 py-3 bg-[#007bff] text-white rounded-lg text-lg font-medium shadow-md hover:bg-[#0056b3] hover:shadow-lg transition-all duration-300">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('header nav .nav-link');
+            const logoLink = document.querySelector('.logo');
+            const sections = document.querySelectorAll('section');
+            const menuIcon = document.querySelector('#menu-icon');
+            const mobileNav = document.querySelector('#mobile-nav');
+            const mobileNavOverlay = document.querySelector('#mobile-nav-overlay');
+
+            // Function to close the mobile navigation
+            const closeMobileNav = () => {
+                menuIcon.classList.remove('bx-x');
+                mobileNav.classList.add('hidden');
+                mobileNavOverlay.classList.add('hidden');
+            };
+
+            // Toggle mobile navigation visibility
+            menuIcon.addEventListener('click', () => {
+                menuIcon.classList.toggle('bx-x');
+                mobileNav.classList.toggle('hidden');
+                mobileNavOverlay.classList.toggle('hidden');
+            });
+
+            // Close mobile nav when clicking outside
+            mobileNavOverlay.addEventListener('click', closeMobileNav);
+
+            // Function to activate a section and update navigation links
+            const activePage = (sectionId) => {
+                sections.forEach(section => {
+                    section.classList.add('hidden'); // Hide all sections
+                });
+
+                const targetSection = document.getElementById(sectionId);
+                if (targetSection) {
+                    targetSection.classList.remove('hidden'); // Show target section
+                }
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    link.classList.remove('text-[#007bff]'); // Remove active color
+                });
+
+                // Add active class and color to the current link
+                const currentNavLink = document.querySelector(`[data-section="${sectionId}"]`);
+                if (currentNavLink) {
+                    currentNavLink.classList.add('active');
+                    currentNavLink.classList.add('text-[#007bff]');
+                }
+
+                closeMobileNav(); // Close the mobile navbar after navigating
+            };
+
+            // Event listeners for navigation links
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault(); // Prevent default anchor behavior
+                    e.stopPropagation(); // Stop event bubbling
+                    const sectionId = link.getAttribute('data-section');
+                    activePage(sectionId);
+                });
+            });
+
+            // Event listener for logo link (always navigate to home)
+            logoLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation(); // Stop event bubbling
+                activePage('home');
+            });
+
+            // Resume Section Logic
+            const resumeBtns = document.querySelectorAll('.resume-buttons .resume-btn');
+            const resumeDetails = document.querySelectorAll('.resume-detail');
+
+            resumeBtns.forEach((btn, idx) => {
+                btn.addEventListener('click', () => {
+                    // Remove active classes from all buttons and details
+                    resumeBtns.forEach(b => {
+                        b.classList.remove('active');
+                        b.classList.remove('bg-[#007bff]', 'text-white');
+                        b.classList.add('text-[#007bff]', 'bg-transparent');
+                    });
+                    resumeDetails.forEach(detail => detail.classList.add('hidden'));
+
+                    // Add active classes to the clicked button and corresponding detail
+                    btn.classList.add('active');
+                    btn.classList.add('bg-[#007bff]', 'text-white');
+                    btn.classList.remove('text-[#007bff]', 'bg-transparent');
+                    resumeDetails[idx].classList.remove('hidden');
+                });
+            });
+
+            // Initialize the first resume detail as active
+            if (resumeBtns.length > 0 && resumeDetails.length > 0) {
+                resumeBtns[0].click(); // Simulate a click on the first button
+            }
+
+            // Portfolio Modal Logic
+            const artworkItems = document.querySelectorAll('.artwork-item');
+            const modal = document.getElementById('artwork-modal');
+            const modalImage = document.getElementById('modal-image');
+            const modalCaption = document.getElementById('modal-caption');
+            const closeBtn = document.querySelector('.close');
+
+            // Function to show the modal
+            const showModal = (item, event) => {
+                event.stopPropagation(); // Prevent click from triggering other events
+                modal.classList.remove('hidden');
+                modalImage.src = item.dataset.artwork;
+                modalCaption.textContent = item.querySelector('h3').textContent;
+                // Ensure the modal content is vertically centered on pop-up
+                modal.style.display = 'flex'; // Override hidden to show with flex properties
+                modal.style.alignItems = 'center'; // Center vertically
+                modal.style.justifyContent = 'center'; // Center horizontally
+            };
+
+            // Function to hide the modal
+            const hideModal = () => {
+                modal.classList.add('hidden');
+                modal.style.display = 'none'; // Ensure it's fully hidden
+            };
+
+            // Event listener for portfolio items (using event delegation on the portfolio section)
+            document.getElementById('portfolio').addEventListener('click', (e) => {
+                const clickedItem = e.target.closest('.artwork-item');
+                if (clickedItem) {
+                    e.preventDefault(); // Prevent any default behavior
+                    // Check if the clicked element is the image or the heading
+                    if (e.target === clickedItem.querySelector('img') || e.target.tagName === 'H3') {
+                        showModal(clickedItem, e); // Pass the event object
+                    }
+                    // If you had a separate detail view, you'd call showArtworkDetail here
+                }
+            });
+
+            // Event listener for the close button
+            closeBtn.addEventListener('click', (e) => {
+                e.preventDefault(); // Prevent default anchor behavior
+                hideModal();
+            });
+
+            // Close modal when clicking outside the image
+            window.addEventListener('click', (event) => {
+                if (event.target === modal) {
+                    hideModal();
+                }
+            });
+
+            // Global Scroll Animations
+            const animatedElements = document.querySelectorAll('.animate-on-scroll');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('show');
+                        observer.unobserve(entry.target); // Optional: Stop observing after animating
+                    }
+                });
+            }, {
+                rootMargin: '-50px 0px -50px 0px' // Adjust as needed
+            });
+
+            animatedElements.forEach(el => {
+                observer.observe(el);
+            });
+
+            // Initial page load: ensure home section is active and other sections are hidden
+            activePage('home');
+        });
+    </script>
+</body>
+
+</html>
